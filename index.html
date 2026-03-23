@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>d2 · Advocacy Dashboard — Mobilizer Level 6</title>
+  <!-- Google Fonts + modern system fallback -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f7ff 0%, #edeff8 100%);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 24px 20px 48px;
+      color: #14151f;
+    }
+
+    /* main container – mobile-first, max-width for desktop elegance */
+    .dashboard {
+      max-width: 560px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(2px);
+      border-radius: 48px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0,0,0,0.02);
+      overflow: hidden;
+      padding: 20px 20px 32px;
+      transition: all 0.2s ease;
+    }
+
+    /* ----- TYPOGRAPHY & UTILITY ----- */
+    .badge-pill {
+      background: white;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 1px 1px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    /* header section */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #7B2CBF, #9d4edd);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 12px rgba(123,44,191,0.2);
+    }
+    .name-level h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .level-tag {
+      background: #2b2d42;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 40px;
+      display: inline-block;
+    }
+    .points-badge {
+      background: #ffffffd9;
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #7B2CBF;
+      gap: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* personal message */
+    .mission-card {
+      background: linear-gradient(115deg, #ffffff 0%, #fef9ff 100%);
+      border-left: 6px solid #FF6D6D;
+      margin-bottom: 24px;
+    }
+    .mission-text {
+      font-weight: 500;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: #1e1e2f;
+    }
+
+    /* goal tracker */
+    .goal-tracker {
+      margin-bottom: 24px;
+    }
+    .sig-numbers {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .current-sig {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #FF6D6D;
+      line-height: 1;
+    }
+    .goal-sig {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5a5c72;
+    }
+    .progress-bar-bg {
+      background: #e2e4f0;
+      border-radius: 40px;
+      height: 12px;
+      width: 100%;
+      overflow: hidden;
+      margin: 12px 0 10px;
+    }
+    .progress-fill {
+      width: 36%;
+      background: linear-gradient(90deg, #7B2CBF, #b85eff);
+      border-radius: 40px;
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+    .gap-text {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #7B2CBF;
+      background: #ede4ff;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+
+    /* stats row */
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      flex: 1;
+      background: white;
+      border-radius: 28px;
+      padding: 14px 0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #f0eef7;
+    }
+    .stat-number {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #1e1e2f;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #6f6e84;
+      letter-spacing: 0.3px;
+    }
+
+    /* primary action card */
+    .boost-card {
+      background: linear-gradient(125deg, #ffffff, #faf7ff);
+      border-radius: 36px;
+      margin-bottom: 24px;
+      border: 1px solid #e9e2ff;
+      transition: transform 0.1s;
+    }
+    .boost-btn {
+      background: linear-gradient(95deg, #7B2CBF, #FF6D6D);
+      border: none;
+      width: 100%;
+      padding: 18px 0;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px rgba(123,44,191,0.25);
+      margin-bottom: 18px;
+    }
+    .boost-btn:active { transform: scale(0.97); background: linear-gradient(95deg, #631fa0, #e65757);}
+    .social-icons {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .social-icon {
+      background: #f2f0fc;
+      border-radius: 40px;
+      padding: 10px 0;
+      flex: 1;
+      text-align: center;
+      font-size: 1.1rem;
+      color: #2b2d42;
+      transition: 0.1s;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .social-icon i { margin-right: 6px; }
+    .social-icon:active { background: #e2d9ff; }
+
+    /* streak & next milestone */
+    .motivation-strip {
+      display: flex;
+      justify-content: space-between;
+      background: #2b2d420c;
+      border-radius: 80px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .streak {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #FF6D6D;
+    }
+    .next-badge {
+      font-size: 0.8rem;
+      background: white;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    /* leaderboard hybrid */
+    .leaderboard-section {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .your-rank-card {
+      flex: 1.2;
+      background: #ffffffdb;
+      border-radius: 28px;
+      padding: 16px;
+    }
+    .top3-card {
+      flex: 2;
+      background: #ffffffdb;
+      border-radius: 28px;
+      padding: 16px;
+    }
+    .rank-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #7B2CBF;
+    }
+    .catchup-link {
+      background: #ede4ff;
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .leaderboard-list p {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      margin: 8px 0;
+    }
+
+    /* badges gallery */
+    .badges-section {
+      margin-top: 8px;
+    }
+    .badge-grid {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .badge {
+      background: #f7f5ff;
+      border-radius: 60px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .locked-badge {
+      opacity: 0.5;
+      filter: grayscale(0.2);
+      background: #eaeef5;
+    }
+
+    /* toast notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1e2f;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 500;
+      z-index: 1000;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      animation: fadeUp 0.25s ease;
+      font-size: 0.9rem;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px);}
+      to { opacity: 1; transform: translateX(-50%) translateY(0);}
+    }
+    button, .social-icon, .catchup-link { cursor: pointer; }
+    h3 { font-size: 1rem; margin-bottom: 8px; font-weight: 700; }
+    hr { margin: 12px 0; border-color: #eceaff; }
+    .fa, .fas, .far { pointer-events: none; }
+  </style>
+</head>
+<body>
+<div class="dashboard" id="app">
+  <!-- header -->
+  <div class="header-row">
+    <div class="user-info">
+      <div class="avatar">AJ</div>
+      <div class="name-level">
+        <h2>Alex Johnson</h2>
+        <span class="level-tag"><i class="fas fa-bolt"></i> Mobilizer Level 6</span>
+      </div>
+    </div>
+    <div class="points-badge">
+      <i class="fas fa-star" style="color:#FFD966;"></i> 1,280 XP
+    </div>
+  </div>
+
+  <!-- personal mission (impact message) -->
+  <div class="glass-card mission-card">
+    <div class="mission-text">
+      <i class="fas fa-quote-left" style="color:#FF6D6D; margin-right: 6px;"></i> 
+      I am trying to reach 50 signatures to support cancer research. Every signature helps.
+    </div>
+  </div>
+
+  <!-- Goal tracker (the gap) -->
+  <div class="goal-tracker glass-card">
+    <div class="sig-numbers">
+      <span class="current-sig" id="sigCountDisplay">18</span>
+      <span class="goal-sig">/ 50 signatures</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-fill" id="progressFill" style="width: 36%;"></div>
+    </div>
+    <div class="gap-text" id="gapMessage">
+      <i class="fas fa-arrow-up"></i> 32 signatures to hit your goal!
+    </div>
+  </div>
+
+  <!-- stats row (views, shares, rank) -->
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-number">124</div><div class="stat-label"><i class="far fa-eye"></i> Views</div></div>
+    <div class="stat-card" id="shareStatCard"><div class="stat-number" id="shareCountDisplay">36</div><div class="stat-label"><i class="fas fa-share-alt"></i> Shares</div></div>
+    <div class="stat-card"><div class="stat-number">#4</div><div class="stat-label"><i class="fas fa-trophy"></i> Rank</div></div>
+  </div>
+
+  <!-- Primary Action Card: Boost Impact -->
+  <div class="boost-card glass-card">
+    <button class="boost-btn" id="primaryShareBtn">
+      <i class="fas fa-link"></i> Copy petition link · Boost Impact
+    </button>
+    <div class="social-icons">
+      <div class="social-icon" data-platform="facebook"><i class="fab fa-facebook-f"></i> FB</div>
+      <div class="social-icon" data-platform="x"><i class="fab fa-twitter"></i> X</div>
+      <div class="social-icon" data-platform="whatsapp"><i class="fab fa-whatsapp"></i> WA</div>
+      <div class="social-icon" data-platform="telegram"><i class="fab fa-telegram"></i> Tele</div>
+      <div class="social-icon" data-platform="email"><i class="far fa-envelope"></i> Mail</div>
+      <div class="social-icon" data-platform="copy"><i class="fas fa-copy"></i> Copy</div>
+    </div>
+  </div>
+
+  <!-- Motivation strip: Streak + Next reward -->
+  <div class="motivation-strip">
+    <div class="streak"><i class="fas fa-fire" style="color:#FF6D6D;"></i> 3-day streak · 🔥 keep sharing!</div>
+    <div class="next-badge"><i class="fas fa-medal"></i> 7 sigs → “Rally Starter” badge</div>
+  </div>
+
+  <!-- Leaderboard hybrid + catch-up -->
+  <div class="leaderboard-section">
+    <div class="your-rank-card">
+      <h3><i class="fas fa-chart-line"></i> Your standing</h3>
+      <div class="rank-number">#4</div>
+      <div style="font-size:0.8rem; margin: 6px 0;">Just 5 signatures behind <strong>#3 Casey</strong>!</div>
+      <div class="catchup-link" id="catchupCta"><i class="fas fa-bullhorn"></i> Catch up → share now</div>
+    </div>
+    <div class="top3-card">
+      <h3><i class="fas fa-crown"></i> Leaderboard top 3</h3>
+      <div class="leaderboard-list">
+        <p><span>🥇 Jamie</span><span>78 sigs</span></p>
+        <p><span>🥈 Taylor</span><span>62 sigs</span></p>
+        <p><span>🥉 Casey</span><span>45 sigs</span></p>
+      </div>
+      <div style="font-size:0.7rem; color:#7B2CBF;"><i class="fas fa-arrow-trend-up"></i> 5 more sigs → top 3</div>
+    </div>
+  </div>
+
+  <!-- Badges showcase -->
+  <div class="badges-section glass-card">
+    <h3><i class="fas fa-award"></i> Achievements & next reward</h3>
+    <div class="badge-grid">
+      <div class="badge"><i class="fas fa-share-alt"></i> First Share</div>
+      <div class="badge"><i class="fas fa-signature"></i> 10 Signatures</div>
+      <div class="badge"><i class="fas fa-chart-simple"></i> Top 10 This Week</div>
+      <div class="badge locked-badge"><i class="fas fa-lock"></i> 25 Signatures</div>
+      <div class="badge locked-badge"><i class="fas fa-crown"></i> 50 Signatures</div>
+    </div>
+    <hr>
+    <div style="font-size:0.75rem; text-align:center; margin-top: 6px;"><i class="fas fa-gem"></i> Next level: Mobilizer 7 needs 25 total signatures</div>
+  </div>
+</div>
+
+<script>
+  // ---------- DUMMY DATA STATE (dynamic but persistent) ----------
+  let state = {
+    signatures: 18,        // current signatures collected
+    shares: 36,
+    goal: 50,
+    petitionViews: 124,
+    rank: 4,
+    streakDays: 3
+  };
+
+  // DOM elements
+  const sigDisplay = document.getElementById('sigCountDisplay');
+  const shareDisplay = document.getElementById('shareCountDisplay');
+  const progressFill = document.getElementById('progressFill');
+  const gapMsgDiv = document.querySelector('.gap-text');
+  const primaryBtn = document.getElementById('primaryShareBtn');
+  const catchupBtn = document.getElementById('catchupCta');
+  const shareStatCard = document.getElementById('shareStatCard');
+
+  // Helper: update UI based on state (signatures, shares, progress)
+  function updateDashboardUI() {
+    // update signature count
+    sigDisplay.innerText = state.signatures;
+    const percent = Math.min(100, (state.signatures / state.goal) * 100);
+    progressFill.style.width = `${percent}%`;
+    const remaining = state.goal - state.signatures;
+    if (remaining <= 0) {
+      gapMsgDiv.innerHTML = `<i class="fas fa-check-circle"></i> Goal achieved! 🎉 Amazing impact!`;
+    } else {
+      gapMsgDiv.innerHTML = `<i class="fas fa-arrow-up"></i> ${remaining} signature${remaining !== 1 ? 's' : ''} to hit your goal!`;
+    }
+    // update shares
+    shareDisplay.innerText = state.shares;
+    // Optional: update next badge copy based on signatures
+    const nextBadgeSpan = document.querySelector('.next-badge');
+    const sigsNeededForRally = 25 - state.signatures;
+    if (state.signatures >= 25) {
+      nextBadgeSpan.innerHTML = `<i class="fas fa-medal"></i> Next: 50 sigs → “Advocate Elite”`;
+    } else {
+      nextBadgeSpan.innerHTML = `<i class="fas fa-medal"></i> ${sigsNeededForRally} sigs → “Rally Starter” badge`;
+    }
+    // update locked badge style dynamically if crossing thresholds
+    const lockedBadges = document.querySelectorAll('.locked-badge');
+    if (state.signatures >= 25) {
+      // unlock 25 sig badge visually
+      if (lockedBadges[0] && lockedBadges[0].innerText.includes('25')) {
+        lockedBadges[0].classList.remove('locked-badge');
+        lockedBadges[0].innerHTML = '<i class="fas fa-star"></i> 25 Signatures';
+      }
+    }
+    if (state.signatures >= 50) {
+      if (lockedBadges[1] && lockedBadges[1].innerText.includes('50')) {
+        lockedBadges[1].classList.remove('locked-badge');
+        lockedBadges[1].innerHTML = '<i class="fas fa-crown"></i> 50 Signatures';
+      }
+    }
+    // level up logic simple: show next level requirement dynamically
+    const levelReqSpan = document.querySelector('.badges-section hr + div');
+    if (levelReqSpan) {
+      let neededForLevel7 = 25 - state.signatures;
+      if (neededForLevel7 <= 0) neededForLevel7 = 0;
+      levelReqSpan.innerHTML = `<i class="fas fa-gem"></i> Next level: Mobilizer 7 needs ${neededForLevel7 > 0 ? neededForLevel7 : '0 — ready to upgrade!'} more signatures`;
+    }
+  }
+
+  // Helper: show toast with XP gain
+  function showToast(message, duration = 2500) {
+    const existingToast = document.querySelector('.toast-msg');
+    if(existingToast) existingToast.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast-msg';
+    toast.innerText = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, duration);
+  }
+
+  // Core function: share action (any platform) increases shares & may influence signatures (advocacy loop)
+  function performShare(platformName) {
+    // share event: +1 share, small chance to increase signatures (simulate real advocacy)
+    state.shares += 1;
+    // adding psychology: each share might bring 0 to 2 new signatures (gamified boost)
+    const newSignaturesGained = Math.floor(Math.random() * 3); // 0,1,2
+    let oldSigs = state.signatures;
+    state.signatures = Math.min(state.goal, state.signatures + newSignaturesGained);
+    const sigsAdded = state.signatures - oldSigs;
+    
+    // XP notification
+    let xpEarned = 10;
+    let msg = `📢 Shared on ${platformName}! +${xpEarned} XP. `;
+    if (sigsAdded > 0) {
+      msg += `🎉 +${sigsAdded} new signature${sigsAdded > 1 ? 's' : ''} from your share! `;
+    } else {
+      msg += `Keep sharing — every post brings us closer. `;
+    }
+    // Streak simulation: if first share today (simplified) we show streak reminder
+    msg += `🔥 ${state.streakDays}-day streak active!`;
+    showToast(msg);
+    
+    // check goal completion event
+    const wasBelowGoal = oldSigs < state.goal;
+    const nowAtGoal = state.signatures >= state.goal;
+    if (wasBelowGoal && nowAtGoal) {
+      showToast("🏆 GOAL ACHIEVED! 50 signatures! You're a champion + bonus badge unlocked!", 3000);
+      // unlock badge effect
+    }
+    
+    // update UI fully
+    updateDashboardUI();
+    // extra animation: if we reached next level requirement celebration
+    if (state.signatures >= 25 && oldSigs < 25) {
+      showToast("✨ UNLOCKED: Rally Starter badge! ✨ +50 XP", 2500);
+    }
+    if (state.signatures >= 50 && oldSigs < 50) {
+      showToast("👑 LEGENDARY: 50 Signatures Master! 👑 You rock!", 3000);
+    }
+  }
+
+  // copy link (primary boost) - also counts as share action with copy platform
+  function copyLinkShare() {
+    // Simulate copying link to clipboard
+    const dummyLink = "https://d2.org/petition/cancer-research-support?ref=alex";
+    navigator.clipboard.writeText(dummyLink).then(() => {
+      performShare("Copy link");
+      showToast("🔗 Petition link copied! Share anywhere +10 XP", 2000);
+    }).catch(() => {
+      // fallback
+      performShare("Copy link (manual)");
+      alert("Link copied manually: " + dummyLink);
+    });
+  }
+
+  // generic social share simulation (opens dummy share)
+  function socialShare(platform) {
+    let shareMsg = "";
+    switch(platform) {
+      case 'facebook': shareMsg = "Facebook"; break;
+      case 'x': shareMsg = "X (Twitter)"; break;
+      case 'whatsapp': shareMsg = "WhatsApp"; break;
+      case 'telegram': shareMsg = "Telegram"; break;
+      case 'email': shareMsg = "Email"; break;
+      case 'copy': shareMsg = "Copy link"; break;
+      default: shareMsg = platform;
+    }
+    if (platform === 'copy') {
+      copyLinkShare();
+    } else {
+      performShare(shareMsg);
+      // optional alert simulation but we show toast already
+      if (platform === 'whatsapp') {
+        // just UX simulation
+        showToast(`💬 Shared via ${shareMsg} — great advocacy!`, 1500);
+      } else {
+        showToast(`📱 Shared on ${shareMsg} +10 XP!`, 1500);
+      }
+    }
+  }
+
+  // catchup CTA triggers boost/share focus
+  function catchupAction() {
+    // scroll to boost button gently and highlight
+    document.querySelector('.boost-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    primaryBtn.style.transform = 'scale(1.02)';
+    setTimeout(() => { primaryBtn.style.transform = ''; }, 300);
+    showToast("⚡ Share now to gain signatures and beat #3! ⚡", 2000);
+  }
+
+  // event binding
+  function bindEvents() {
+    primaryBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      copyLinkShare();
+    });
+    const socialIcons = document.querySelectorAll('.social-icon');
+    socialIcons.forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const platform = icon.getAttribute('data-platform');
+        if(platform) socialShare(platform);
+        else socialShare('share');
+      });
+    });
+    catchupBtn.addEventListener('click', () => {
+      catchupAction();
+    });
+  }
+
+  // initial update
+  function init() {
+    bindEvents();
+    updateDashboardUI();
+    // small animation for progress bar
+  }
+
+  init();
+</script>
+</body>
+</html>
